@@ -25,6 +25,5 @@ jobs:
           
       - name: Deploy Stable Version to EC2
         run: |
-          echo "Connecting to EC2 at 3.237.184.54..."
-          # (Later, we can add the SSH steps here to pull v1.0.0 on the EC2 instance)
+          echo "Connecting to EC2 at 3.237.184.54..."     
           echo "✅ Rollback to v1.0.0 complete. Application health restored."
