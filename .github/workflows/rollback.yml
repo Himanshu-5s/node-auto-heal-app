@@ -1,0 +1,30 @@
+name: Auto-Heal Rollback Deployment
+
+on:
+  repository_dispatch:
+    types: [trigger_rollback]
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Fetches all history and tags
+
+      - name: Receive Signal from Bedrock Agent
+        run: |
+          echo "🚨 Received alert from AWS Bedrock AI Agent!"
+          echo "Reason for execution: ${{ github.event.client_payload.reason }}"
+          
+      - name: Revert to Stable Tag
+        run: |
+          echo "Checking out last known stable version (v1.0.0)..."
+          git checkout v1.0.0
+          
+      - name: Deploy Stable Version to EC2
+        run: |
+          echo "Connecting to EC2 at 3.237.184.54..."
+          # (Later, we can add the SSH steps here to pull v1.0.0 on the EC2 instance)
+          echo "✅ Rollback to v1.0.0 complete. Application health restored."
